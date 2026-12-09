@@ -1,0 +1,264 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkorLab — Bedah Taktik & Jadwal Bola dalam Satu Layar</title>
+    <!-- Favicon Resmi SkorLab -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231E4FFF'/%3E%3Cline x1='0' y1='50' x2='100' y2='50' stroke='%234A74FF' stroke-width='2.5'/%3E%3Ccircle cx='50' cy='50' r='28' fill='none' stroke='%234A74FF' stroke-width='2.5'/%3E%3Ccircle cx='50' cy='50' r='3.5' fill='%234A74FF'/%3E%3Ccircle cx='31.5' cy='21' r='3.5' fill='none' stroke='%23FFFFFF' stroke-width='2'/%3E%3Ccircle cx='65' cy='69' r='3.5' fill='none' stroke='%23FFFFFF' stroke-width='2'/%3E%3Cpath d='M 16 74 C 24 44, 58 60, 74 26' fill='none' stroke='%23FFFFFF' stroke-width='6.5' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='74' r='4.8' fill='%230A0A0B'/%3E%3Cg transform='translate(76, 24)'%3E%3Ccircle cx='0' cy='0' r='11.5' fill='%23FFFFFF'/%3E%3Cpolygon points='0,-4.5 4.3,-1.4 2.6,3.6 -2.6,3.6 -4.3,-1.4' fill='%230A0A0B'/%3E%3Cline x1='0' y1='-4.5' x2='0' y2='-11.2' stroke='%230A0A0B' stroke-width='1.8' stroke-linecap='round'/%3E%3Cline x1='4.3' y1='-1.4' x2='10.6' y2='-3.5' stroke='%230A0A0B' stroke-width='1.8' stroke-linecap='round'/%3E%3Cline x1='2.6' y1='3.6' x2='6.6' y2='9.1' stroke='%230A0A0B' stroke-width='1.8' stroke-linecap='round'/%3E%3Cline x1='-2.6' y1='3.6' x2='-6.6' y2='9.1' stroke='%230A0A0B' stroke-width='1.8' stroke-linecap='round'/%3E%3Cline x1='-4.3' y1='-1.4' x2='-10.6' y2='-3.5' stroke='%230A0A0B' stroke-width='1.8' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter untuk tipografi tebal & tegas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0A0A0B',
+                        cobalt: '#1E4FFF',
+                        slatebg: '#F5F5F7',
+                        borderline: '#E4E4E7',
+                        pitch: '#10B981',
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(0,0,0,0.06)',
+                        'phone': '0 25px 70px -15px rgba(0,0,0,0.18)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-obsidian antialiased selection:bg-obsidian selection:text-white">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 w-full bg-white/85 backdrop-blur-md border-b border-borderline">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl overflow-hidden shadow-sm group-hover:scale-105 transition-transform shrink-0 border border-cobalt/20">
+                    <svg class="w-full h-full" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Logo SkorLab">
+                        <rect width="100" height="100" fill="#1E4FFF"/>
+                        <line x1="0" y1="50" x2="100" y2="50" stroke="#4A74FF" stroke-width="2.5"/>
+                        <circle cx="50" cy="50" r="28" fill="none" stroke="#4A74FF" stroke-width="2.5"/>
+                        <circle cx="50" cy="50" r="3.5" fill="#4A74FF"/>
+                        <circle cx="31.5" cy="21" r="3.5" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+                        <circle cx="65" cy="69" r="3.5" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+                        <path d="M 16 74 C 24 44, 58 60, 74 26" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"/>
+                        <circle cx="16" cy="74" r="4.8" fill="#0A0A0B"/>
+                        <g transform="translate(76, 24)">
+                            <circle cx="0" cy="0" r="11.5" fill="#FFFFFF"/>
+                            <polygon points="0,-4.5 4.3,-1.4 2.6,3.6 -2.6,3.6 -4.3,-1.4" fill="#0A0A0B"/>
+                            <line x1="0" y1="-4.5" x2="0" y2="-11.2" stroke="#0A0A0B" stroke-width="1.8" stroke-linecap="round"/>
+                            <line x1="4.3" y1="-1.4" x2="10.6" y2="-3.5" stroke="#0A0A0B" stroke-width="1.8" stroke-linecap="round"/>
+                            <line x1="2.6" y1="3.6" x2="6.6" y2="9.1" stroke="#0A0A0B" stroke-width="1.8" stroke-linecap="round"/>
+                            <line x1="-2.6" y1="3.6" x2="-6.6" y2="9.1" stroke="#0A0A0B" stroke-width="1.8" stroke-linecap="round"/>
+                            <line x1="-4.3" y1="-1.4" x2="-10.6" y2="-3.5" stroke="#0A0A0B" stroke-width="1.8" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                </div>
+                <span class="font-display font-extrabold text-xl tracking-tight text-obsidian">SkorLab<span class="text-cobalt">.</span></span>
+            </a>
+
+            <!-- Navigation Links (Desktop) -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-bold text-zinc-600">
+                <a href="#fitur" class="hover:text-obsidian transition-colors">Fitur</a>
+                <a href="#pratinjau" class="hover:text-obsidian transition-colors">Pratinjau Interaktif</a>
+                <a href="#tentang" class="hover:text-obsidian transition-colors">Tentang & Kredit</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <div class="flex items-center gap-3">
+                <button onclick="openDownloadModal()" class="bg-obsidian hover:bg-zinc-800 active:scale-[0.98] text-white text-xs sm:text-sm font-extrabold px-4 sm:px-5 py-2.5 rounded-2xl transition-all flex items-center gap-2 shadow-sm">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span>Unduh APK</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-10 pb-20 sm:pt-16 sm:pb-28 overflow-hidden border-b border-borderline">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Left Column: Copywriting -->
+                <div class="lg:col-span-7 space-y-6 text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slatebg border border-borderline text-xs font-extrabold tracking-wide uppercase text-zinc-800">
+                        <span class="w-2 h-2 rounded-full bg-pitch animate-pulse"></span>
+                        Versi 1.0 • Android Native App
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.08] tracking-tight text-obsidian">
+                        Bedah Taktik & Jadwal Bola dalam Satu Layar.
+                    </h1>
+
+                    <p class="text-base sm:text-lg font-medium text-zinc-600 leading-relaxed max-w-xl">
+                        Pantau jadwal pertandingan sepak bola <span class="text-obsidian font-bold">real-time</span> tanpa batas kuota dan bedah peluang menang, rekor H2H, hingga kondisi skuad dalam antarmuka monokrom yang bersih dan tegas.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+                        <button onclick="openDownloadModal()" class="bg-obsidian hover:bg-zinc-800 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base px-7 py-4 rounded-2xl transition-all flex items-center justify-center gap-2.5 shadow-soft">
+                            <i data-lucide="smartphone" class="w-5 h-5"></i>
+                            <span>Download APK (v1.0)</span>
+                        </button>
+                        <a href="#fitur" class="bg-slatebg hover:bg-zinc-200/80 text-obsidian border border-borderline font-extrabold text-sm sm:text-base px-7 py-4 rounded-2xl transition-all flex items-center justify-center gap-2">
+                            <span>Lihat Fitur</span>
+                            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <!-- Quick Specs Strip -->
+                    <div class="pt-6 grid grid-cols-3 gap-4 max-w-md border-t border-borderline">
+                        <div>
+                            <div class="font-display font-extrabold text-xl sm:text-2xl text-obsidian">ESPN API</div>
+                            <div class="text-xs font-bold text-zinc-500 mt-0.5">Jadwal Tanpa Limit</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-xl sm:text-2xl text-obsidian">4 Kartu</div>
+                            <div class="text-xs font-bold text-zinc-500 mt-0.5">Bedah Taktik Instan</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-xl sm:text-2xl text-obsidian">0 ms</div>
+                            <div class="text-xs font-bold text-zinc-500 mt-0.5">Sistem Cache Lokal</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Android Smartphone Mockup -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="w-full max-w-[340px] bg-obsidian rounded-[2.75rem] p-3 shadow-phone border-[4px] border-zinc-800 relative">
+                        <!-- Speaker Notch -->
+                        <div class="w-24 h-5 bg-obsidian rounded-b-2xl mx-auto absolute top-3 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center">
+                            <div class="w-10 h-1 bg-zinc-800 rounded-full"></div>
+                        </div>
+
+                        <!-- Phone Screen -->
+                        <div class="bg-slatebg rounded-[2.1rem] overflow-hidden h-[610px] flex flex-col justify-between relative">
+                            
+                            <!-- Status Bar & App Header -->
+                            <div class="bg-white px-5 pt-8 pb-3.5 border-b border-borderline shrink-0">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-8 h-8 rounded-lg overflow-hidden shadow-xs shrink-0">
+                                            <svg class="w-full h-full" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                                <rect width="100" height="100" fill="#1E4FFF"/>
+                                                <line x1="0" y1="50" x2="100" y2="50" stroke="#4A74FF" stroke-width="2.5"/>
+                                                <circle cx="50" cy="50" r="28" fill="none" stroke="#4A74FF" stroke-width="2.5"/>
+                                                <circle cx="50" cy="50" r="3.5" fill="#4A74FF"/>
+                                                <circle cx="31.5" cy="21" r="3.5" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+                                                <circle cx="65" cy="69" r="3.5" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+                                                <path d="M 16 74 C 24 44, 58 60, 74 26" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"/>
+                                                <circle cx="16" cy="74" r="4.8" fill="#0A0A0B"/>
+                                                <g transform="translate(76, 24)">
+                                                    <circle cx="0" cy="0" r="11.5" fill="#FFFFFF"/>
+                                                    <polygon points="0,-4.5 4.3,-1.4 2.6,3.6 -2.6,3.6 -4.3,-1.4" fill="#0A0A0B"/>
+                                                    <line x1="0" y1="-4.5" x2="0" y2="-11.2" stroke="#0A0A0B" stroke-width="1.8" stroke-linecap="round"/>
+                                                    <line x1="4.3" y1="-1.4" x2="10.6" y2="-3.5" stroke="#0A0A0B" stroke-width="1.8" stroke-linecap="round"/>
+                                                    <line x1="2.6" y1="3.6" x2="6.6" y2="9.1" stroke="#0A0A0B" stroke-width="1.8" stroke-linecap="round"/>
+                                                    <line x1="-2.6" y1="3.6" x2="-6.6" y2="9.1" stroke="#0A0A0B" stroke-width="1.8" stroke-linecap="round"/>
+                                                    <line x1="-4.3" y1="-1.4" x2="-10.6" y2="-3.5" stroke="#0A0A0B" stroke-width="1.8" stroke-linecap="round"/>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <span class="text-[9px] font-extrabold uppercase tracking-wider text-zinc-400 block leading-none">Matchday Center</span>
+                                            <h2 class="font-display font-extrabold text-lg text-obsidian tracking-tight leading-tight">SkorLab<span class="text-cobalt">.</span></h2>
+                                        </div>
+                                    </div>
+                                    <span class="text-[11px] font-extrabold bg-slatebg border border-borderline px-2.5 py-1 rounded-xl text-obsidian">
+                                        WIB (GMT+7)
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Dynamic Phone Content Area -->
+                            <div id="hero-phone-body" class="flex-1 overflow-y-auto p-4 space-y-3">
+                                <!-- Content injected via JS -->
+                            </div>
+
+                            <!-- Bottom Navigation Bar (2 Tabs) -->
+                            <div class="bg-white border-t border-borderline px-4 py-2.5 shrink-0">
+                                <div class="grid grid-cols-2 gap-2 bg-slatebg p-1 rounded-2xl border border-borderline">
+                                    <button id="hero-tab-beranda" onclick="switchHeroTab('beranda')" class="py-2 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 bg-obsidian text-white shadow-sm transition-all">
+                                        <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                                        <span>Beranda</span>
+                                    </button>
+                                    <button id="hero-tab-analisis" onclick="switchHeroTab('analisis')" class="py-2 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 text-zinc-600 hover:text-obsidian transition-all">
+                                        <i data-lucide="bar-chart-2" class="w-3.5 h-3.5"></i>
+                                        <span>Analisis</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Fitur Utama Section (Grid 2x2) -->
+    <section id="fitur" class="py-20 sm:py-24 bg-slatebg border-b border-borderline">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="max-w-2xl mb-12 sm:mb-16">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-zinc-500">Arsitektur Aplikasi</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-obsidian tracking-tight mt-2">
+                    Dirancang Cepat, Tegas, dan Bebas Hambatan Kuota.
+                </h2>
+                <p class="text-zinc-600 font-medium text-base mt-3">
+                    Setiap elemen di SkorLab dibangun untuk memotong informasi basa-basi dan langsung menyajikan data yang kamu butuhkan sebelum peluit kick-off berbunyi.
+                </p>
+            </div>
+
+            <!-- 2x2 Feature Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Card 1 -->
+                <div class="bg-white p-7 sm:p-8 rounded-2xl border border-borderline shadow-soft hover:border-obsidian/30 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-obsidian text-white flex items-center justify-center mb-6">
+                        <i data-lucide="radio" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-extrabold text-xl text-obsidian mb-2.5">
+                        Jadwal Real-Time Tanpa Limit
+                    </h3>
+                    <p class="text-zinc-600 font-medium text-sm sm:text-base leading-relaxed">
+                        Menarik daftar pertandingan sepak bola terkini langsung melalui <span class="text-obsidian font-bold">ESPN Public Scoreboard API</span> lengkap dengan nama kompetisi, stadion, dan konversi jam kick-off WIB secara otomatis tanpa memakan kuota API AI.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-7 sm:p-8 rounded-2xl border border-borderline shadow-soft hover:border-obsidian/30 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-obsidian text-white flex items-center justify-center mb-6">
+                        <i data-lucide="mouse-pointer-click" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-extrabold text-xl text-obsidian mb-2.5">
+                        Satu Klik ke Analisis
+                    </h3>
+                    <p class="text-zinc-600 font-medium text-sm sm:text-base leading-relaxed">
+                        Tidak perlu mengetik nama klub berulang kali. Cukup ketuk kartu pertandingan mana saja di tab <span class="text-obsidian font-bold">Beranda</span>, dan sistem akan otomatis mengisi kolom pencarian serta memindahkan layar ke ruang bedah taktik.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-7 sm:p-8 rounded-2xl border border-borderline shadow-soft hover:border-obsidian/30 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-obsidian text-white flex items-center justify-center mb-6">
+                        <i data-lucide="layout-grid" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-extrabold text-xl text-obsidian mb-2.5">
+                        4 Kartu Bedah Taktik
+                    </h3>
+                    <p class="text-zinc-600 font-medium text-sm sm:text-base leading-relaxed">
+                        Hasil analisis diringkas ke dalam 4 kartu terstruktur: <span class="text-obsidian font-bold">(1) Info Stadion & Jadwal</span>, <span class="text-obsidian font-bold">(2) Bar Peluang Menang/Seri/Kalah</span>, <span class="text-obsidian font-bold">(3) Rekor H2H & Tren 
