@@ -63,7 +63,7 @@
                             <line x1="4.3" y1="-1.4" x2="10.6" y2="-3.5" stroke="#0A0A0B" stroke-width="1.8" stroke-linecap="round"/>
                             <line x1="2.6" y1="3.6" x2="6.6" y2="9.1" stroke="#0A0A0B" stroke-width="1.8" stroke-linecap="round"/>
                             <line x1="-2.6" y1="3.6" x2="-6.6" y2="9.1" stroke="#0A0A0B" stroke-width="1.8" stroke-linecap="round"/>
-                            <line x1="-4.3" y1="-1.4" x2="-10.6" y2="-3.5" stroke="#0A0A0B" stroke-width="1.8" stroke-linecap="round"/>
+                            <line x1="-4.3" y1="-1.4" x2="-10.6" y2='-3.5' stroke="#0A0A0B" stroke-width="1.8" stroke-linecap="round"/>
                         </g>
                     </svg>
                 </div>
@@ -77,9 +77,9 @@
                 <a href="#tentang" class="hover:text-obsidian transition-colors">Tentang & Kredit</a>
             </nav>
 
-            <!-- CTA Button -->
+            <!-- CTA Button (Langsung Trigger Download + Panduan) -->
             <div class="flex items-center gap-3">
-                <button onclick="openDownloadModal()" class="bg-obsidian hover:bg-zinc-800 active:scale-[0.98] text-white text-xs sm:text-sm font-extrabold px-4 sm:px-5 py-2.5 rounded-2xl transition-all flex items-center gap-2 shadow-sm">
+                <button onclick="initiateApkDownload()" class="bg-obsidian hover:bg-zinc-800 active:scale-[0.98] text-white text-xs sm:text-sm font-extrabold px-4 sm:px-5 py-2.5 rounded-2xl transition-all flex items-center gap-2 shadow-sm">
                     <i data-lucide="download" class="w-4 h-4"></i>
                     <span>Unduh APK</span>
                 </button>
@@ -96,7 +96,7 @@
                 <div class="lg:col-span-7 space-y-6 text-left">
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slatebg border border-borderline text-xs font-extrabold tracking-wide uppercase text-zinc-800">
                         <span class="w-2 h-2 rounded-full bg-pitch animate-pulse"></span>
-                        Versi 1.0 • Android Native App
+                        Rilis Resmi v1.0.0 • Android Native (26,6 MB)
                     </div>
 
                     <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.08] tracking-tight text-obsidian">
@@ -109,12 +109,12 @@
 
                     <!-- Action Buttons -->
                     <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
-                        <button onclick="openDownloadModal()" class="bg-obsidian hover:bg-zinc-800 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base px-7 py-4 rounded-2xl transition-all flex items-center justify-center gap-2.5 shadow-soft">
-                            <i data-lucide="smartphone" class="w-5 h-5"></i>
-                            <span>Download APK (v1.0)</span>
+                        <button onclick="initiateApkDownload()" class="bg-obsidian hover:bg-zinc-800 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base px-7 py-4 rounded-2xl transition-all flex items-center justify-center gap-2.5 shadow-soft">
+                            <i data-lucide="smartphone" class="w-5 h-5 text-pitch"></i>
+                            <span>Download SkorLab APK (26,6 MB)</span>
                         </button>
-                        <a href="#fitur" class="bg-slatebg hover:bg-zinc-200/80 text-obsidian border border-borderline font-extrabold text-sm sm:text-base px-7 py-4 rounded-2xl transition-all flex items-center justify-center gap-2">
-                            <span>Lihat Fitur</span>
+                        <a href="#pratinjau" class="bg-slatebg hover:bg-zinc-200/80 text-obsidian border border-borderline font-extrabold text-sm sm:text-base px-7 py-4 rounded-2xl transition-all flex items-center justify-center gap-2">
+                            <span>Coba Simulasi</span>
                             <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
                         </a>
                     </div>
@@ -261,4 +261,652 @@
                         4 Kartu Bedah Taktik
                     </h3>
                     <p class="text-zinc-600 font-medium text-sm sm:text-base leading-relaxed">
-                        Hasil analisis diringkas ke dalam 4 kartu terstruktur: <span class="text-obsidian font-bold">(1) Info Stadion & Jadwal</span>, <span class="text-obsidian font-bold">(2) Bar Peluang Menang/Seri/Kalah</span>, <span class="text-obsidian font-bold">(3) Rekor H2H & Tren 
+                        Hasil analisis diringkas ke dalam 4 kartu terstruktur: <span class="text-obsidian font-bold">(1) Info Stadion & Jadwal</span>, <span class="text-obsidian font-bold">(2) Bar Peluang Menang/Seri/Kalah</span>, <span class="text-obsidian font-bold">(3) Rekor H2H & Tren 5 Laga</span>, serta <span class="text-obsidian font-bold">(4) Poin Taktis & Kondisi Skuad</span>.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white p-7 sm:p-8 rounded-2xl border border-borderline shadow-soft hover:border-obsidian/30 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-obsidian text-white flex items-center justify-center mb-6">
+                        <i data-lucide="database-zap" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-extrabold text-xl text-obsidian mb-2.5">
+                        Sistem Cache Lokal & UI Tegas
+                    </h3>
+                    <p class="text-zinc-600 font-medium text-sm sm:text-base leading-relaxed">
+                        Laga yang sudah dianalisis otomatis tersimpan di memori lokal sehingga instan dibuka kembali tanpa request ulang. Dibalut tipografi <span class="text-obsidian font-bold">ExtraBold / Black</span> kontras tinggi yang nyaman dibaca di layar ponsel.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Live Demo / Preview Section -->
+    <section id="pratinjau" class="py-20 sm:py-24 bg-white border-b border-borderline">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-zinc-500">Simulasi Langsung</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-obsidian tracking-tight mt-2">
+                        Coba Alur SkorLab di Browser.
+                    </h2>
+                </div>
+                <p class="text-sm font-bold text-zinc-500 max-w-md">
+                    Pilih laga dari tab <span class="text-obsidian">Beranda</span> atau ketik nama pertandingan di tab <span class="text-obsidian">Analisis</span> untuk melihat 4 kartu bedah taktik bekerja secara dinamis.
+                </p>
+            </div>
+
+            <!-- Interactive Web Simulator Container -->
+            <div class="bg-slatebg rounded-3xl border border-borderline p-4 sm:p-8 shadow-soft">
+                
+                <!-- Simulator Top Switcher -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-borderline">
+                    <div class="inline-flex bg-white p-1.5 rounded-2xl border border-borderline self-start">
+                        <button id="demo-tab-beranda" onclick="switchDemoTab('beranda')" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 bg-obsidian text-white transition-all">
+                            <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                            <span>1. Slide Beranda</span>
+                        </button>
+                        <button id="demo-tab-analisis" onclick="switchDemoTab('analisis')" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 text-zinc-600 hover:text-obsidian transition-all">
+                            <i data-lucide="cpu" class="w-4 h-4"></i>
+                            <span>2. Slide Analisis</span>
+                        </button>
+                    </div>
+
+                    <div id="cache-badge" class="hidden items-center gap-2 text-xs font-extrabold text-zinc-700 bg-white border border-borderline px-3.5 py-2 rounded-xl">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-pitch"></i>
+                        <span>Dimuat dari Cache Lokal (0 ms)</span>
+                    </div>
+                </div>
+
+                <!-- View 1: Beranda (Match List) -->
+                <div id="demo-view-beranda" class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-display font-extrabold text-lg text-obsidian">Big Match Hari Ini (ESPN Live Feed)</h3>
+                        <span class="text-xs font-bold text-zinc-500">Tap kartu untuk bedah laga →</span>
+                    </div>
+
+                    <div id="demo-match-list" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- View 2: Analisis (4 Tactical Cards) -->
+                <div id="demo-view-analisis" class="hidden space-y-6">
+                    <!-- Search / Quick Selector Bar (Full-Width Gas Analisa button for clean mobile layout) -->
+                    <div class="bg-white p-4 rounded-2xl border border-borderline space-y-3">
+                        <div class="relative w-full">
+                            <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                            <input id="demo-search-input" type="text" value="Arsenal vs Real Madrid" placeholder="Ketik pertandingan (misal: Arsenal vs Real Madrid)" class="w-full pl-11 pr-4 py-3.5 bg-slatebg border border-borderline rounded-xl text-sm font-bold text-obsidian focus:outline-none focus:border-obsidian">
+                        </div>
+                        <button onclick="runDemoAnalysis()" class="w-full bg-obsidian hover:bg-zinc-800 active:scale-[0.99] text-white font-extrabold text-sm py-3.5 px-6 rounded-xl transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="zap" class="w-4 h-4 text-pitch"></i>
+                            <span>Gas Analisa</span>
+                        </button>
+                    </div>
+
+                    <!-- Quick Pills -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-zinc-500 mr-1">Laga Tersimpan:</span>
+                        <button onclick="selectMatchForAnalysis('arsenal-madrid')" class="text-xs font-extrabold px-3 py-1.5 rounded-xl bg-white border border-borderline hover:border-obsidian transition-colors">Arsenal vs Real Madrid</button>
+                        <button onclick="selectMatchForAnalysis('dortmund-inter')" class="text-xs font-extrabold px-3 py-1.5 rounded-xl bg-white border border-borderline hover:border-obsidian transition-colors">Borussia Dortmund vs Inter Milan</button>
+                        <button onclick="selectMatchForAnalysis('city-bayern')" class="text-xs font-extrabold px-3 py-1.5 rounded-xl bg-white border border-borderline hover:border-obsidian transition-colors">Man City vs Bayern Munich</button>
+                    </div>
+
+                    <!-- 4 Tactical Cards Grid -->
+                    <div id="demo-analysis-cards" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- Injected dynamically via JS -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Credits -->
+    <footer id="tentang" class="bg-obsidian text-white py-16 sm:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-zinc-800 items-start">
+                
+                <!-- Brand & Download -->
+                <div class="lg:col-span-6 space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl overflow-hidden shadow-sm shrink-0">
+                            <svg class="w-full h-full" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Logo SkorLab">
+                                <rect width="100" height="100" fill="#1E4FFF"/>
+                                <line x1="0" y1="50" x2="100" y2="50" stroke="#4A74FF" stroke-width="2.5"/>
+                                <circle cx="50" cy="50" r="28" fill="none" stroke="#4A74FF" stroke-width="2.5"/>
+                                <circle cx="50" cy="50" r="3.5" fill="#4A74FF"/>
+                                <circle cx="31.5" cy="21" r="3.5" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+                                <circle cx="65" cy="69" r="3.5" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+                                <path d="M 16 74 C 24 44, 58 60, 74 26" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"/>
+                                <circle cx="16" cy="74" r="4.8" fill="#0A0A0B"/>
+                                <g transform="translate(76, 24)">
+                                    <circle cx="0" cy="0" r="11.5" fill="#FFFFFF"/>
+                                    <polygon points="0,-4.5 4.3,-1.4 2.6,3.6 -2.6,3.6 -4.3,-1.4" fill="#0A0A0B"/>
+                                    <line x1="0" y1="-4.5" x2="0" y2="-11.2" stroke="#0A0A0B" stroke-width="1.8" stroke-linecap="round"/>
+                                    <line x1="4.3" y1="-1.4" x2="10.6" y2="-3.5" stroke="#0A0A0B" stroke-width="1.8" stroke-linecap="round"/>
+                                    <line x1="2.6" y1="3.6" x2="6.6" y2="9.1" stroke="#0A0A0B" stroke-width="1.8" stroke-linecap="round"/>
+                                    <line x1="-2.6" y1="3.6" x2="-6.6" y2="9.1" stroke="#0A0A0B" stroke-width="1.8" stroke-linecap="round"/>
+                                    <line x1="-4.3" y1="-1.4" x2="-10.6" y2="-3.5" stroke="#0A0A0B" stroke-width="1.8" stroke-linecap="round"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <span class="font-display font-extrabold text-2xl tracking-tight">SkorLab<span class="text-cobalt">.</span></span>
+                    </div>
+                    <p class="text-zinc-400 font-medium text-sm sm:text-base max-w-md leading-relaxed">
+                        Aplikasi pemantau jadwal sepak bola dan analisis pertandingan berbasis Android yang ringkas, akurat, dan bebas kerumitan.
+                    </p>
+                    <div class="pt-1">
+                        <button onclick="initiateApkDownload()" class="bg-white hover:bg-zinc-200 text-obsidian font-extrabold text-sm px-6 py-3.5 rounded-2xl transition-all inline-flex items-center gap-2">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>Unduh SkorLab APK (v1.0.0)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Official Credits Box -->
+                <div class="lg:col-span-6 bg-zinc-900/90 border border-zinc-800 rounded-2xl p-6 sm:p-7 space-y-4">
+                    <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-pitch">
+                        <i data-lucide="award" class="w-4 h-4"></i>
+                        <span>Kredit & Pengembangan</span>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="font-display font-extrabold text-lg sm:text-xl text-white">
+                            Konseptor & Kreator Utama: Bos Parker
+                        </p>
+                        <p class="text-sm font-semibold text-zinc-400 leading-relaxed">
+                            Dibangun bersama asisten eksekusi & koding <span class="text-zinc-200 font-bold">Google AI Studio & Gemini</span> — mulai dari arsitektur navigasi 2-tab, integrasi data pertandingan, hingga penyempurnaan tipografi monokrom.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-bold text-zinc-500">
+                <p>&copy; 2026 SkorLab oleh Bos Parker. Hak Cipta Dilindungi.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#fitur" class="hover:text-white transition-colors">Fitur</a>
+                    <a href="#pratinjau" class="hover:text-white transition-colors">Simulasi</a>
+                    <button onclick="initiateApkDownload()" class="hover:text-white transition-colors">Rilis v1.0.0</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Installation Guide & Download Status Modal -->
+    <div id="download-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/65 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-md rounded-3xl border border-borderline p-6 sm:p-7 shadow-2xl transform transition-all">
+            <div class="flex items-start justify-between mb-4">
+                <div class="w-14 h-14 rounded-2xl overflow-hidden shadow-md border border-cobalt/20 shrink-0">
+                    <svg class="w-full h-full" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Ikon Aplikasi SkorLab">
+                        <rect width="100" height="100" fill="#1E4FFF"/>
+                        <line x1="0" y1="50" x2="100" y2="50" stroke="#4A74FF" stroke-width="2.5"/>
+                        <circle cx="50" cy="50" r="28" fill="none" stroke="#4A74FF" stroke-width="2.5"/>
+                        <circle cx="50" cy="50" r="3.5" fill="#4A74FF"/>
+                        <circle cx="31.5" cy="21" r="3.5" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+                        <circle cx="65" cy="69" r="3.5" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+                        <path d="M 16 74 C 24 44, 58 60, 74 26" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"/>
+                        <circle cx="16" cy="74" r="4.8" fill="#0A0A0B"/>
+                        <g transform="translate(76, 24)">
+                            <circle cx="0" cy="0" r="11.5" fill="#FFFFFF"/>
+                            <polygon points="0,-4.5 4.3,-1.4 2.6,3.6 -2.6,3.6 -4.3,-1.4" fill="#0A0A0B"/>
+                            <line x1="0" y1="-4.5" x2="0" y2="-11.2" stroke="#0A0A0B" stroke-width="1.8" stroke-linecap="round"/>
+                            <line x1="4.3" y1="-1.4" x2="10.6" y2="-3.5" stroke="#0A0A0B" stroke-width="1.8" stroke-linecap="round"/>
+                            <line x1="2.6" y1="3.6" x2="6.6" y2="9.1" stroke="#0A0A0B" stroke-width="1.8" stroke-linecap="round"/>
+                            <line x1="-2.6" y1="3.6" x2="-6.6" y2="9.1" stroke="#0A0A0B" stroke-width="1.8" stroke-linecap="round"/>
+                            <line x1="-4.3" y1="-1.4" x2="-10.6" y2="-3.5" stroke="#0A0A0B" stroke-width="1.8" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                </div>
+                <button onclick="closeDownloadModal()" class="p-2 rounded-xl text-zinc-400 hover:text-obsidian hover:bg-slatebg transition-colors" aria-label="Tutup jendela">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-extrabold mb-2">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-pitch"></i>
+                <span>Unduhan Dimulai Otomatis</span>
+            </div>
+
+            <h3 class="font-display font-extrabold text-2xl text-obsidian tracking-tight">
+                Cara Pasang SkorLab
+            </h3>
+            <p class="text-xs sm:text-sm font-medium text-zinc-600 mt-1.5 leading-relaxed">
+                Paket rilis dikemas dalam format arsip terkompresi agar unduhan di HP lebih cepat dan aman.
+            </p>
+
+            <!-- Step-by-Step Extraction Guide -->
+            <div class="my-4 bg-slatebg border border-borderline rounded-2xl p-4 space-y-3">
+                <div class="flex items-start gap-3">
+                    <span class="w-6 h-6 rounded-lg bg-obsidian text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                    <div class="text-xs font-semibold text-zinc-700 leading-relaxed">
+                        Buka folder <span class="font-extrabold text-obsidian">Download</span> di aplikasi File Manager HP kamu, lalu temukan berkas <span class="font-extrabold text-cobalt">SkorLab.apk.zip</span> (26,6 MB).
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="w-6 h-6 rounded-lg bg-obsidian text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                    <div class="text-xs font-semibold text-zinc-700 leading-relaxed">
+                        Ketuk berkas tersebut dan pilih <span class="font-extrabold text-obsidian">Ekstrak (Extract)</span> untuk mengeluarkan file installer <span class="font-extrabold text-obsidian">SkorLab.apk</span>.
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="w-6 h-6 rounded-lg bg-obsidian text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                    <div class="text-xs font-semibold text-zinc-700 leading-relaxed">
+                        Ketuk <span class="font-extrabold text-obsidian">SkorLab.apk</span> hasil ekstrak lalu pilih <span class="font-extrabold text-obsidian">Install</span>.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fallback Direct Link -->
+            <div class="mb-4 text-center">
+                <p class="text-[11px] font-bold text-zinc-500">
+                    Unduhan tidak berjalan otomatis? 
+                    <a href="https://github.com/farihfadd-ux/SkorLab-Web/releases/download/v1.0.0/SkorLab.apk.zip" class="text-cobalt underline font-extrabold hover:text-obsidian">Klik link langsung di sini</a>.
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <a href="https://github.com/farihfadd-ux/SkorLab-Web/releases/download/v1.0.0/SkorLab.apk.zip" class="flex-1 bg-obsidian hover:bg-zinc-800 text-white font-extrabold text-sm py-3.5 px-5 rounded-2xl transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="download" class="w-4 h-4 text-pitch"></i>
+                    <span>Unduh Ulang (26,6 MB)</span>
+                </a>
+                <button onclick="closeDownloadModal()" class="bg-slatebg hover:bg-zinc-200 text-obsidian font-extrabold text-sm py-3.5 px-5 rounded-2xl transition-all">
+                    Mengerti
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Logic & Interactive Data -->
+    <script>
+        const APK_RELEASE_URL = 'https://github.com/farihfadd-ux/SkorLab-Web/releases/download/v1.0.0/SkorLab.apk.zip';
+
+        // Dataset pertandingan untuk simulasi Hero Mockup & Live Preview
+        const matchesData = {
+            'arsenal-madrid': {
+                id: 'arsenal-madrid',
+                league: 'UEFA Champions League',
+                home: 'Arsenal',
+                away: 'Real Madrid',
+                homeShort: 'ARS',
+                awayShort: 'RMA',
+                time: '03.00 WIB',
+                date: 'Kamis, 10 Des 2026',
+                stadium: 'Emirates Stadium, London',
+                status: 'Akan Datang',
+                probs: { home: 34, draw: 28, away: 38 },
+                h2h: {
+                    summary: 'Arsenal 3M • Imbang 1 • Madrid 0M',
+                    recent: [
+                        '16 Apr 2025: Real Madrid 1–2 Arsenal',
+                        '08 Apr 2025: Arsenal 3–0 Real Madrid',
+                        '08 Mar 2006: Arsenal 0–0 Real Madrid'
+                    ],
+                    homeForm: ['K', 'S', 'S', 'K', 'S'],
+                    awayForm: ['M', 'M', 'S', 'M', 'M']
+                },
+                tactics: [
+                    'Arsenal kehilangan kreativitas sisi kanan karena Bukayo Saka & Martin Zubimendi absen.',
+                    'Real Madrid sapu bersih 5 laga awal UCL dengan efisiensi transisi cepat.',
+                    'Faktor kandang Emirates & rekor tak terkalahkan Arsenal atas Madrid jadi penyeimbang.'
+                ]
+            },
+            'dortmund-inter': {
+                id: 'dortmund-inter',
+                league: 'UEFA Champions League',
+                home: 'Borussia Dortmund',
+                away: 'Inter Milan',
+                homeShort: 'BVB',
+                awayShort: 'INT',
+                time: '03.00 WIB',
+                date: 'Kamis, 10 Des 2026',
+                stadium: 'Signal Iduna Park, Dortmund',
+                status: 'Akan Datang',
+                probs: { home: 36, draw: 27, away: 37 },
+                h2h: {
+                    summary: 'Dortmund 2M • Imbang 1 • Inter 4M',
+                    recent: [
+                        '28 Jan 2026: Dortmund 0–2 Inter Milan',
+                        '05 Nov 2019: Dortmund 3–2 Inter Milan',
+                        '23 Okt 2019: Inter Milan 2–0 Dortmund'
+                    ],
+                    homeForm: ['M', 'K', 'M', 'S', 'K'],
+                    awayForm: ['M', 'S', 'M', 'M', 'S']
+                },
+                tactics: [
+                    'Inter Milan mencatat 3 cleansheet beruntun di Liga Champions musim ini.',
+                    'Dortmund mengandalkan tekanan Yellow Wall setelah menang 4 dari 5 laga kandang terakhir.',
+                    'Duel lini tengah bakal menentukan tempo serangan balik kedua tim.'
+                ]
+            },
+            'city-bayern': {
+                id: 'city-bayern',
+                league: 'UEFA Champions League',
+                home: 'Man City',
+                away: 'Bayern Munich',
+                homeShort: 'MCI',
+                awayShort: 'BAY',
+                time: '03.00 WIB',
+                date: 'Jumat, 11 Des 2026',
+                stadium: 'Etihad Stadium, Manchester',
+                status: 'Akan Datang',
+                probs: { home: 44, draw: 26, away: 30 },
+                h2h: {
+                    summary: 'Man City 5M • Imbang 1 • Bayern 3M',
+                    recent: [
+                        '19 Apr 2023: Bayern Munich 1–1 Man City',
+                        '11 Apr 2023: Man City 3–0 Bayern Munich',
+                        '23 Jul 2022: Bayern Munich 0–1 Man City'
+                    ],
+                    homeForm: ['M', 'M', 'S', 'M', 'M'],
+                    awayForm: ['M', 'K', 'M', 'M', 'S']
+                },
+                tactics: [
+                    'Dominasi penguasaan bola Man City di Etihad menekan garis pertahanan tinggi Bayern.',
+                    'Bayern berbahaya lewat eksploitasi ruang half-space saat transisi negatif City.',
+                    'Kedalaman bangku cadangan tuan rumah unggul di 20 menit akhir babak kedua.'
+                ]
+            }
+        };
+
+        let currentHeroMatchId = 'arsenal-madrid';
+        let currentDemoMatchId = 'arsenal-madrid';
+        const analyzedCache = new Set(['arsenal-madrid']);
+
+        // --- DIRECT DOWNLOAD & EXTRACTION GUIDE MODAL ---
+        function initiateApkDownload() {
+            // Tampilkan modal panduan ekstrak terlebih dahulu
+            const modal = document.getElementById('download-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+
+            // Picu unduhan langsung ke GitHub Releases
+            const tempLink = document.createElement('a');
+            tempLink.href = APK_RELEASE_URL;
+            tempLink.setAttribute('download', 'SkorLab.apk.zip');
+            tempLink.rel = 'noopener noreferrer';
+            document.body.appendChild(tempLink);
+            tempLink.click();
+            document.body.removeChild(tempLink);
+        }
+
+        function closeDownloadModal() {
+            const modal = document.getElementById('download-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Tutup modal jika klik di luar kartu
+        document.getElementById('download-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeDownloadModal();
+        });
+
+        // --- HERO PHONE MOCKUP LOGIC ---
+        function switchHeroTab(tab, matchId = null) {
+            if (matchId) currentHeroMatchId = matchId;
+            const btnBeranda = document.getElementById('hero-tab-beranda');
+            const btnAnalisis = document.getElementById('hero-tab-analisis');
+            const body = document.getElementById('hero-phone-body');
+
+            if (tab === 'beranda') {
+                btnBeranda.className = 'py-2 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 bg-obsidian text-white shadow-sm transition-all';
+                btnAnalisis.className = 'py-2 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 text-zinc-600 hover:text-obsidian transition-all';
+
+                body.innerHTML = `
+                    <div class="flex items-center justify-between px-0.5">
+                        <span class="text-[11px] font-extrabold text-obsidian">Jadwal Hari Ini</span>
+                        <span class="text-[10px] font-bold text-zinc-500">Tap untuk analisa</span>
+                    </div>
+                    ${Object.values(matchesData).map(m => `
+                        <div onclick="switchHeroTab('analisis', '${m.id}')" class="bg-white p-3.5 rounded-2xl border border-borderline hover:border-obsidian cursor-pointer transition-all shadow-sm group">
+                            <div class="flex items-center justify-between text-[10px] font-extrabold text-zinc-400 uppercase mb-2">
+                                <span>${m.league}</span>
+                                <span class="text-obsidian bg-slatebg px-2 py-0.5 rounded-lg">${m.time}</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="font-display font-extrabold text-sm text-obsidian leading-tight">${m.home}</div>
+                                <span class="text-[10px] font-black text-zinc-400 px-1.5">VS</span>
+                                <div class="font-display font-extrabold text-sm text-obsidian text-right leading-tight">${m.away}</div>
+                            </div>
+                            <div class="mt-2.5 pt-2 border-t border-zinc-100 flex items-center justify-between text-[10px] font-bold text-zinc-500">
+                                <span class="truncate max-w-[175px]">${m.stadium}</span>
+                                <span class="text-obsidian font-extrabold group-hover:translate-x-0.5 transition-transform">Bedah →</span>
+                            </div>
+                        </div>
+                    `).join('')}
+                `;
+            } else {
+                btnAnalisis.className = 'py-2 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 bg-obsidian text-white shadow-sm transition-all';
+                btnBeranda.className = 'py-2 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 text-zinc-600 hover:text-obsidian transition-all';
+
+                const m = matchesData[currentHeroMatchId];
+                body.innerHTML = `
+                    <!-- Card 1: Match Header -->
+                    <div class="bg-white p-3.5 rounded-2xl border border-borderline">
+                        <div class="text-[10px] font-extrabold uppercase text-zinc-400">${m.league}</div>
+                        <div class="font-display font-extrabold text-base text-obsidian mt-0.5">${m.home} vs ${m.away}</div>
+                        <div class="text-[11px] font-bold text-zinc-500 mt-1">${m.date} • ${m.time}</div>
+                    </div>
+
+                    <!-- Card 2: Win Probability -->
+                    <div class="bg-white p-3.5 rounded-2xl border border-borderline space-y-2">
+                        <div class="text-[11px] font-extrabold text-obsidian">Peluang Menang / Seri / Kalah</div>
+                        <div class="flex justify-between text-[11px] font-extrabold">
+                            <span>${m.homeShort} ${m.probs.home}%</span>
+                            <span class="text-zinc-500">Seri ${m.probs.draw}%</span>
+                            <span>${m.awayShort} ${m.probs.away}%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-zinc-200 rounded-full overflow-hidden flex">
+                            <div style="width: ${m.probs.home}%" class="bg-obsidian h-full"></div>
+                            <div style="width: ${m.probs.draw}%" class="bg-zinc-400 h-full"></div>
+                            <div style="width: ${m.probs.away}%" class="bg-pitch h-full"></div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: H2H -->
+                    <div class="bg-white p-3.5 rounded-2xl border border-borderline space-y-1.5">
+                        <div class="text-[11px] font-extrabold text-obsidian">Rekor Head-to-Head</div>
+                        <div class="text-xs font-extrabold text-zinc-800 bg-slatebg px-2.5 py-1.5 rounded-xl">${m.h2h.summary}</div>
+                        <div class="text-[10px] font-bold text-zinc-500 pt-1">${m.h2h.recent[0]}</div>
+                    </div>
+
+                    <!-- Card 4: Tactical Note -->
+                    <div class="bg-white p-3.5 rounded-2xl border border-borderline space-y-1.5">
+                        <div class="text-[11px] font-extrabold text-obsidian">Catatan Taktis & Skuad</div>
+                        <p class="text-[11px] font-semibold text-zinc-600 leading-relaxed">• ${m.tactics[0]}</p>
+                    </div>
+                `;
+            }
+            lucide.createIcons();
+        }
+
+        // --- INTERACTIVE LIVE DEMO SECTION LOGIC ---
+        function renderDemoBeranda() {
+            const listEl = document.getElementById('demo-match-list');
+            listEl.innerHTML = Object.values(matchesData).map(m => `
+                <div onclick="selectMatchForAnalysis('${m.id}')" class="bg-white p-5 rounded-2xl border border-borderline hover:border-obsidian cursor-pointer transition-all shadow-sm flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-500">${m.league}</span>
+                            <span class="text-xs font-extrabold bg-slatebg border border-borderline px-2.5 py-1 rounded-xl text-obsidian">${m.time}</span>
+                        </div>
+                        <div class="space-y-1.5 my-3">
+                            <div class="font-display font-extrabold text-lg text-obsidian">${m.home}</div>
+                            <div class="font-display font-extrabold text-lg text-obsidian">${m.away}</div>
+                        </div>
+                    </div>
+                    <div class="pt-3 mt-2 border-t border-borderline flex items-center justify-between text-xs font-bold text-zinc-500">
+                        <span class="truncate pr-2">${m.stadium}</span>
+                        <span class="text-obsidian font-extrabold shrink-0 group-hover:translate-x-1 transition-transform">Analisa →</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function switchDemoTab(tab) {
+            const btnBeranda = document.getElementById('demo-tab-beranda');
+            const btnAnalisis = document.getElementById('demo-tab-analisis');
+            const viewBeranda = document.getElementById('demo-view-beranda');
+            const viewAnalisis = document.getElementById('demo-view-analisis');
+            const cacheBadge = document.getElementById('cache-badge');
+
+            if (tab === 'beranda') {
+                btnBeranda.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 bg-obsidian text-white transition-all';
+                btnAnalisis.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 text-zinc-600 hover:text-obsidian transition-all';
+                viewBeranda.classList.remove('hidden');
+                viewAnalisis.classList.add('hidden');
+                cacheBadge.classList.add('hidden');
+                cacheBadge.classList.remove('flex');
+            } else {
+                btnAnalisis.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 bg-obsidian text-white transition-all';
+                btnBeranda.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 text-zinc-600 hover:text-obsidian transition-all';
+                viewBeranda.classList.add('hidden');
+                viewAnalisis.classList.remove('hidden');
+                renderDemoAnalysisCards(currentDemoMatchId);
+            }
+            lucide.createIcons();
+        }
+
+        function selectMatchForAnalysis(matchId) {
+            currentDemoMatchId = matchId;
+            const m = matchesData[matchId];
+            document.getElementById('demo-search-input').value = `${m.home} vs ${m.away}`;
+            switchDemoTab('analisis');
+        }
+
+        function runDemoAnalysis() {
+            const query = document.getElementById('demo-search-input').value.toLowerCase();
+            let matchedId = 'arsenal-madrid';
+            if (query.includes('dortmund') || query.includes('inter')) {
+                matchedId = 'dortmund-inter';
+            } else if (query.includes('city') || query.includes('bayern')) {
+                matchedId = 'city-bayern';
+            }
+            currentDemoMatchId = matchedId;
+            renderDemoAnalysisCards(matchedId);
+        }
+
+        function renderFormBadges(formArr) {
+            return formArr.map(res => {
+                if (res === 'M') return `<span class="w-6 h-6 rounded-lg bg-obsidian text-white text-[11px] font-extrabold flex items-center justify-center">M</span>`;
+                if (res === 'S') return `<span class="w-6 h-6 rounded-lg bg-zinc-200 text-obsidian text-[11px] font-extrabold flex items-center justify-center">S</span>`;
+                return `<span class="w-6 h-6 rounded-lg bg-white border border-borderline text-zinc-400 text-[11px] font-extrabold flex items-center justify-center">K</span>`;
+            }).join('');
+        }
+
+        function renderDemoAnalysisCards(matchId) {
+            const m = matchesData[matchId];
+            const cacheBadge = document.getElementById('cache-badge');
+            
+            if (analyzedCache.has(matchId)) {
+                cacheBadge.classList.remove('hidden');
+                cacheBadge.classList.add('flex');
+            } else {
+                analyzedCache.add(matchId);
+                cacheBadge.classList.add('hidden');
+                cacheBadge.classList.remove('flex');
+            }
+
+            const cardsContainer = document.getElementById('demo-analysis-cards');
+            cardsContainer.innerHTML = `
+                <!-- Kartu 1: Info Jadwal & Stadion -->
+                <div class="bg-white p-6 rounded-2xl border border-borderline space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-zinc-400">01 • Info Pertandingan</span>
+                        <span class="text-xs font-extrabold px-2.5 py-1 rounded-xl bg-slatebg text-obsidian">${m.status}</span>
+                    </div>
+                    <div>
+                        <h4 class="font-display font-extrabold text-xl text-obsidian">${m.home} vs ${m.away}</h4>
+                        <p class="text-xs font-bold text-zinc-500 mt-1">${m.league}</p>
+                    </div>
+                    <div class="pt-3 border-t border-borderline grid grid-cols-2 gap-3 text-xs font-bold">
+                        <div>
+                            <span class="text-zinc-400 block">Kick-off</span>
+                            <span class="text-obsidian font-extrabold">${m.date} • ${m.time}</span>
+                        </div>
+                        <div>
+                            <span class="text-zinc-400 block">Stadion</span>
+                            <span class="text-obsidian font-extrabold">${m.stadium}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu 2: Persentase Peluang -->
+                <div class="bg-white p-6 rounded-2xl border border-borderline space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-zinc-400">02 • Probabilitas Hasil</span>
+                        <span class="text-xs font-extrabold text-pitch">Model Statistik</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 pt-1">
+                        <div class="bg-slatebg p-3 rounded-xl border border-borderline">
+                            <span class="text-[11px] font-bold text-zinc-500 block truncate">${m.home}</span>
+                            <span class="font-display font-extrabold text-2xl text-obsidian">${m.probs.home}%</span>
+                        </div>
+                        <div class="bg-slatebg p-3 rounded-xl border border-borderline text-center">
+                            <span class="text-[11px] font-bold text-zinc-500 block">Imbang</span>
+                            <span class="font-display font-extrabold text-2xl text-zinc-600">${m.probs.draw}%</span>
+                        </div>
+                        <div class="bg-slatebg p-3 rounded-xl border border-borderline text-right">
+                            <span class="text-[11px] font-bold text-zinc-500 block truncate">${m.away}</span>
+                            <span class="font-display font-extrabold text-2xl text-obsidian">${m.probs.away}%</span>
+                        </div>
+                    </div>
+                    <div class="w-full h-3.5 bg-zinc-200 rounded-full overflow-hidden flex">
+                        <div style="width: ${m.probs.home}%" class="bg-obsidian h-full transition-all duration-500"></div>
+                        <div style="width: ${m.probs.draw}%" class="bg-zinc-400 h-full transition-all duration-500"></div>
+                        <div style="width: ${m.probs.away}%" class="bg-pitch h-full transition-all duration-500"></div>
+                    </div>
+                </div>
+
+                <!-- Kartu 3: H2H & Tren 5 Laga -->
+                <div class="bg-white p-6 rounded-2xl border border-borderline space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-zinc-400">03 • H2H & Tren 5 Laga</span>
+                        <span class="text-xs font-extrabold text-obsidian">${m.h2h.summary}</span>
+                    </div>
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between text-xs font-extrabold">
+                            <span class="text-obsidian">${m.home}</span>
+                            <div class="flex gap-1">${renderFormBadges(m.h2h.homeForm)}</div>
+                        </div>
+                        <div class="flex items-center justify-between text-xs font-extrabold">
+                            <span class="text-obsidian">${m.away}</span>
+                            <div class="flex gap-1">${renderFormBadges(m.h2h.awayForm)}</div>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-borderline space-y-1">
+                        ${m.h2h.recent.map(r => `<div class="text-xs font-bold text-zinc-600">• ${r}</div>`).join('')}
+                    </div>
+                </div>
+
+                <!-- Kartu 4: Poin Taktis & Kondisi Skuad -->
+                <div class="bg-white p-6 rounded-2xl border border-borderline space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-zinc-400">04 • Taktik & Skuad</span>
+                        <span class="text-xs font-extrabold text-obsidian">Ringkasan Kunci</span>
+                    </div>
+                    <ul class="space-y-2.5">
+                        ${m.tactics.map(t => `
+                            <li class="flex items-start gap-2.5 text-xs sm:text-sm font-semibold text-zinc-700 leading-relaxed">
+                                <span class="w-1.5 h-1.5 rounded-full bg-obsidian mt-2 shrink-0"></span>
+                                <span>${t}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `;
+        }
+
+        // Inisialisasi awal saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            switchHeroTab('beranda');
+            renderDemoBeranda();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
+```
